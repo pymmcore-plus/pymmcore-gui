@@ -104,8 +104,9 @@ def _mock_pyconify(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[
         svg_file.write_text(svg_content)
         return svg_file
 
+    # pymmcore-widgets > 0.12.1 no longer imports svg_path in _stage_widget
     monkeypatch.setattr(
-        "pymmcore_widgets.control._stage_widget.svg_path", mock_svg_path
+        "pymmcore_widgets.control._stage_widget.svg_path", mock_svg_path, raising=False
     )
     monkeypatch.setattr("superqt.iconify.svg_path", mock_svg_path)
     yield
